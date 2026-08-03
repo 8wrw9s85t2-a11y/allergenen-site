@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kathmandu Kitchen – Menu & Allergenen</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f7f3ea;
+      --bg-alt: #ffffff;
+      --primary: #b3262e;
+      --accent: #d9a441;
+      --text: #2b2b2b;
+      --muted: #777;
+      --card: #ffffff;
+      --border: #e2d4c2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      background: linear-gradient(135deg, #1b1b1b, #4a1b1f);
+      color: #fff;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title {
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .brand-sub {
+      font-size: 0.75rem;
+      color: #f3d9b0;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      border: none;
+      background: transparent;
+      color: #f3d9b0;
+    }
+    .nav-link.active {
+      background: #f3d9b0;
+      color: #3b1b1b;
+      font-weight: 500;
+    }
+    .nav-link:hover {
+      background: rgba(243,217,176,0.2);
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 0.3rem;
+      background: rgba(0,0,0,0.3);
+      padding: 0.2rem;
+      border-radius: 999px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #f3d9b0;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #f3d9b0;
+      color: #3b1b1b;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+      gap: 1.5rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .hero-text h1 {
+      font-size: 2.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .hero-text p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #fff;
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      border: 1px solid var(--border);
+      margin-bottom: 0.75rem;
+    }
+    .hero-badge span {
+      font-size: 1rem;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+    .btn-primary, .btn-outline {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #8f1f26;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: #5a3b0f;
+    }
+    .btn-outline:hover {
+      background: #f3e1c2;
+    }
+    .hero-card {
+      background: var(--bg-alt);
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .hero-card h2 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+    .hero-card ul {
+      margin-left: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .hero-card li {
+      margin-bottom: 0.25rem;
+    }
+
+    .section {
+      margin-bottom: 2rem;
+    }
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+    .search-row input {
+      flex: 1;
+      min-width: 180px;
+      padding: 0.6rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .chip {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      cursor: pointer;
+      background: #fff;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #3b1b1b;
+      border-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .menu-card {
+      background: var(--card);
+      border-radius: 0.9rem;
+      padding: 0.9rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .menu-category {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .menu-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .menu-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .menu-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.2rem;
+    }
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      background: #f3e1c2;
+      color: #5a3b0f;
+    }
+    .tag.badge-vegan { background: #d4f5d4; color: #1f6b1f; }
+    .tag.badge-veg { background: #e6f7d9; color: #3b6b1f; }
+    .tag.badge-spicy { background: #ffd4d4; color: #8f1f26; }
+
+    .menu-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.4rem;
+    }
+    .allergen-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .allergen-pill {
+      padding: 0.1rem 0.35rem;
+      border-radius: 999px;
+      border: 1px solid #e0c7a3;
+      background: #fffaf3;
+    }
+
+    .engagement {
+      background: #fdf1df;
+      border-radius: 0.9rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+    }
+    .emoji-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.5rem 0 0.75rem;
+    }
+    .emoji-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 0.5rem;
+      border-radius: 999px;
+      border: 1px solid #d3a57a;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+    }
+    .emoji-btn span {
+      font-size: 1.1rem;
+    }
+    .emoji-btn:hover {
+      background: #ffe9d3;
+    }
+    .feedback-box {
+      width: 100%;
+      min-height: 70px;
+      padding: 0.5rem 0.7rem;
+      border-radius: 0.5rem;
+      border: 1px solid #d3a57a;
+      font-size: 0.85rem;
+      resize: vertical;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 1rem;
+    }
+    .contact-card {
+      background: var(--bg-alt);
+      border-radius: 0.9rem;
+      padding: 0.9rem;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .contact-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: var(--primary);
+    }
+    .contact-card p {
+      margin-bottom: 0.25rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.8rem;
+      color: #555;
+      border-top: 1px solid var(--border);
+      background: #fdf1df;
+    }
+    footer strong {
+      color: var(--primary);
+    }
+
+    /* Simple modal styling */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+    }
+    .modal {
+      background: #fff;
+      border-radius: 0.9rem;
+      padding: 1rem;
+      max-width: 420px;
+      width: 90%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      border: 1px solid var(--border);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    .modal-header h2 {
+      font-size: 1rem;
+      color: var(--primary);
+    }
+    .close-modal {
+      border: none;
+      background: transparent;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .modal-body {
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .modal-body ul {
+      margin-left: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="brand-title">Kathmandu Kitchen</div>
+        <div class="brand-sub" id="brandSub">Authentic flavours • Safe allergen info</div>
+      </div>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <button class="nav-link active" data-section="home" onclick="showSection('home')">Home</button>
+          <button class="nav-link" data-section="menu" onclick="showSection('menu')">Menu</button>
+          <button class="nav-link" data-section="allergens" onclick="showSection('allergens')">Allergenen</button>
+          <button class="nav-link" data-section="contact" onclick="showSection('contact')">Contact</button>
+        </nav>
+        <div class="lang-switch">
+          <button class="lang-btn active" id="lang-nl" onclick="setLanguage('nl')">🇳🇱 NL</button>
+          <button class="lang-btn" id="lang-en" onclick="setLanguage('en')">🇬🇧 EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="section-home" class="section">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="hero-badge" id="heroBadge">
+            <span>✅</span>
+            <span>Allergeneninformatie in samenwerking met Allergenenmeester.nl</span>
+          </div>
+          <h1 id="heroTitle">Welkom bij Kathmandu Kitchen</h1>
+          <p id="heroIntro">
+            Ontdek onze gerechten, bekijk allergenen per gerecht en lees precies welke ingrediënten
+            we gebruiken. Transparant, veilig en met liefde bereid.
+          </p>
+          <p class="section-sub" id="heroQR">
+            Scan de QR‑code in het restaurant om direct naar deze pagina te gaan en jouw gerecht te
+            zoeken.
+          </p>
+          <div class="hero-cta">
+            <button class="btn-primary" id="btnViewMenu" onclick="showSection('menu')">Bekijk volledige menu</button>
+            <button class="btn-outline" id="btnFilterAllergens" onclick="showSection('allergens')">Filter op allergenen</button>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <h2 id="howWorksTitle">Hoe werkt deze pagina?</h2>
+          <ul id="howWorksList">
+            <li>Zoek jouw gerecht via de zoekbalk.</li>
+            <li>Bekijk per gerecht de allergenen en ingrediënten.</li>
+            <li>Gebruik de filters om veilige opties te vinden.</li>
+            <li>Laat een korte feedback achter over jouw ervaring.</li>
+          </ul>
+          <p id="crossContaminationNote" style="font-size:0.8rem;color:#999;margin-top:0.5rem;">
+            Let op: ondanks zorgvuldige voorbereiding kunnen kruisbesmettingen met andere allergenen
+            niet volledig worden uitgesloten.
+          </p>
+        </aside>
+      </div>
+
+      <div class="section">
+        <div class="section-title" id="experienceTitle">Jouw ervaring</div>
+        <p class="section-sub" id="experienceSub">
+          Kies een emoji die past bij jouw ervaring en laat een korte reactie achter.
+        </p>
+        <div class="engagement">
+          <div class="emoji-row">
+            <button class="emoji-btn" onclick="rateDish('Loved it')">
+              <span>😍</span> <span id="emojiLoved">Loved it</span>
+            </button>
+            <button class="emoji-btn" onclick="rateDish('Okay')">
+              <span>🙂</span> <span id="emojiOkay">It was okay</span>
+            </button>
+            <button class="emoji-btn" onclick="rateDish('Not for me')">
+              <span>😐</span> <span id="emojiNotForMe">Not for me</span>
+            </button>
+          </div>
+          <textarea id="feedbackText" class="feedback-box"
+            placeholder="Schrijf hier jouw feedback (smaak, presentatie, service, allergeneninfo)..."></textarea>
+          <button class="btn-primary" id="btnSendFeedback" onclick="submitFeedback()">Feedback versturen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="section-menu" class="section" style="display:none;">
+      <div class="section-title" id="menuTitle">Menu</div>
+      <p class="section-sub" id="menuSub">
+        Gebruik de zoekbalk en categorieën om snel jouw gerecht te vinden. Klik op “Ingrediënten”
+        voor een gedetailleerde lijst.
+      </p>
+
+      <div class="search-row">
+        <input id="menuSearch" type="text" placeholder="Zoek op gerecht, bijv. Butter Chicken, Vegan Momo..." />
+        <div class="filter-chips" id="categoryChips">
+          <button class="chip active" data-category="all" onclick="setCategoryFilter('all')">Alle categorieën</button>
+          <button class="chip" data-category="Chicken" onclick="setCategoryFilter('Chicken')">Chicken</button>
+          <button class="chip" data-category="Lamb" onclick="setCategoryFilter('Lamb')">Lamb</button>
+          <button class="chip" data-category="Fish" onclick="setCategoryFilter('Fish')">Fish</button>
+          <button class="chip" data-category="Seafood" onclick="setCategoryFilter('Seafood')">Seafood</button>
+          <button class="chip" data-category="Vegetarian" onclick="setCategoryFilter('Vegetarian')">Vegetarisch</button>
+          <button class="chip" data-category="Vegan" onclick="setCategoryFilter('Vegan')">Vegan</button>
+          <button class="chip" data-category="Bread" onclick="setCategoryFilter('Bread')">Naan & Brood</button>
+          <button class="chip" data-category="Rice" onclick="setCategoryFilter('Rice')">Rijst</button>
+          <button class="chip" data-category="Dessert" onclick="setCategoryFilter('Dessert')">Dessert</button>
+        </div>
+      </div>
+
+      <div id="menuGrid" class="menu-grid"></div>
+    </section>
+
+    <!-- ALLERGEN FILTER -->
+    <section id="section-allergens" class="section" style="display:none;">
+      <div class="section-title" id="allergenTitle">Filter op allergenen</div>
+      <p class="section-sub" id="allergenSub">
+        Selecteer één of meerdere allergenen om gerechten te verbergen die deze bevatten. Handig
+        voor gasten met specifieke allergieën.
+      </p>
+
+      <div class="search-row">
+        <div class="filter-chips" id="allergenChips">
+          <!-- labels will be filled by JS based on language -->
+          <button class="chip" data-allergen="Gluten" onclick="toggleAllergenFilter('Gluten')">Gluten</button>
+          <button class="chip" data-allergen="Milk" onclick="toggleAllergenFilter('Milk')">Melk</button>
+          <button class="chip" data-allergen="Egg" onclick="toggleAllergenFilter('Egg')">Ei</button>
+          <button class="chip" data-allergen="Nuts" onclick="toggleAllergenFilter('Nuts')">Noten</button>
+          <button class="chip" data-allergen="Peanut" onclick="toggleAllergenFilter('Peanut')">Pinda</button>
+          <button class="chip" data-allergen="Soy" onclick="toggleAllergenFilter('Soy')">Soja</button>
+          <button class="chip" data-allergen="Shellfish" onclick="toggleAllergenFilter('Shellfish')">Schaaldieren</button>
+          <button class="chip" data-allergen="Fish" onclick="toggleAllergenFilter('Fish')">Vis</button>
+          <button class="chip" data-allergen="Sesame" onclick="toggleAllergenFilter('Sesame')">Sesam</button>
+          <button class="chip" data-allergen="Celery" onclick="toggleAllergenFilter('Celery')">Selderij</button>
+          <button class="chip" data-allergen="Mustard" onclick="toggleAllergenFilter('Mustard')">Mosterd</button>
+          <button class="chip" data-allergen="Sulphite" onclick="toggleAllergenFilter('Sulphite')">Sulfiet</button>
+        </div>
+      </div>
+
+      <p class="section-sub" id="allergenNote" style="margin-top:0.5rem;">
+        Gerechten die één van de geselecteerde allergenen bevatten, worden verborgen in het menu‑overzicht.
+        Ga naar de <strong>Menu</strong> tab om het resultaat te zien.
+      </p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="section-contact" class="section" style="display:none;">
+      <div class="section-title" id="contactTitle">Contact & locatie</div>
+      <p class="section-sub" id="contactSub">
+        Neem contact op voor reserveringen, vragen over allergenen of speciale dieetwensen.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3 id="contactAddressTitle">Adres & openingstijden</h3>
+          <p><strong id="labelName">Naam:</strong> Kathmandu Kitchen</p>
+          <p><strong id="labelLocation">Locatie:</strong> Koog aan de Zaan, Noord‑Holland</p>
+          <p><strong id="labelOpening">Openingstijden:</strong></p>
+          <p id="openingLines">
+            Ma–Do: 17:00 – 22:00<br />
+            Vr–Za: 17:00 – 23:00<br />
+            Zo: 16:00 – 22:00
+          </p>
+        </div>
+        <div class="contact-card">
+          <h3 id="contactContactTitle">Contact</h3>
+          <p><strong id="labelPhone">Telefoon:</strong> (vul hier jouw nummer in)</p>
+          <p><strong id="labelEmail">E‑mail:</strong> (vul hier jouw e‑mail in)</p>
+          <p><strong id="labelSocial">Social media:</strong></p>
+          <p id="socialLine">Instagram / Facebook – Kathmandu Kitchen</p>
+          <p id="contactAllergenNote" style="margin-top:0.5rem;font-size:0.8rem;color:#999;">
+            Voor vragen over allergenen kun je altijd vooraf contact opnemen. We denken graag met je mee.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="footerText">
+      <strong>Let op:</strong> In ons restaurant staat een QR‑code op de allergenenkaart.
+      Scan die code om deze pagina direct op je telefoon te openen.
+    </p>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Gerecht</h2>
+        <button class="close-modal" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Language dictionaries
+    const uiText = {
+      nl: {
+        brandSub: "Authentieke smaken • Veilige allergeneninfo",
+        heroBadge: "Allergeneninformatie in samenwerking met Allergenenmeester.nl",
+        heroTitle: "Welkom bij Kathmandu Kitchen",
+        heroIntro:
+          "Ontdek onze gerechten, bekijk allergenen per gerecht en lees precies welke ingrediënten we gebruiken. Transparant, veilig en met liefde bereid.",
+        heroQR:
+          "Scan de QR‑code in het restaurant om direct naar deze pagina te gaan en jouw gerecht te zoeken.",
+        btnViewMenu: "Bekijk volledige menu",
+        btnFilterAllergens: "Filter op allergenen",
+        howWorksTitle: "Hoe werkt deze pagina?",
+        howWorksList: [
+          "Zoek jouw gerecht via de zoekbalk.",
+          "Bekijk per gerecht de allergenen en ingrediënten.",
+          "Gebruik de filters om veilige opties te vinden.",
+          "Laat een korte feedback achter over jouw ervaring."
+        ],
+        crossContaminationNote:
+          "Let op: ondanks zorgvuldige voorbereiding kunnen kruisbesmettingen met andere allergenen niet volledig worden uitgesloten.",
+        experienceTitle: "Jouw ervaring",
+        experienceSub:
+          "Kies een emoji die past bij jouw ervaring en laat een korte reactie achter.",
+        emojiLoved: "Loved it",
+        emojiOkay: "It was okay",
+        emojiNotForMe: "Not for me",
+        btnSendFeedback: "Feedback versturen",
+        menuTitle: "Menu",
+        menuSub:
+          "Gebruik de zoekbalk en categorieën om snel jouw gerecht te vinden. Klik op “Ingrediënten” voor een gedetailleerde lijst.",
+        allergenTitle: "Filter op allergenen",
+        allergenSub:
+          "Selecteer één of meerdere allergenen om gerechten te verbergen die deze bevatten. Handig voor gasten met specifieke allergieën.",
+        allergenNote:
+          "Gerechten die één van de geselecteerde allergenen bevatten, worden verborgen in het menu‑overzicht. Ga naar de Menu‑tab om het resultaat te zien.",
+        contactTitle: "Contact & locatie",
+        contactSub:
+          "Neem contact op voor reserveringen, vragen over allergenen of speciale dieetwensen.",
+        contactAddressTitle: "Adres & openingstijden",
+        labelName: "Naam:",
+        labelLocation: "Locatie:",
+        labelOpening: "Openingstijden:",
+        openingLines:
+          "Ma–Do: 17:00 – 22:00<br>Vr–Za: 17:00 – 23:00<br>Zo: 16:00 – 22:00",
+        contactContactTitle: "Contact",
+        labelPhone: "Telefoon:",
+        labelEmail: "E‑mail:",
+        labelSocial: "Social media:",
+        socialLine: "Instagram / Facebook – Kathmandu Kitchen",
+        contactAllergenNote:
+          "Voor vragen over allergenen kun je altijd vooraf contact opnemen. We denken graag met je mee.",
+        footerText:
+          "<strong>Let op:</strong> In ons restaurant staat een QR‑code op de allergenenkaart. Scan die code om deze pagina direct op je telefoon te openen.",
+        modalIngredientsTitle: "Ingrediënten:",
+        modalAllergensTitle: "Allergenen:",
+        modalNoAllergens: "geen bekende allergenen.",
+        modalCrossNote:
+          "Let op: ondanks zorgvuldige voorbereiding kunnen kruisbesmettingen met andere allergenen niet volledig worden uitgesloten.",
+        feedbackEmpty: "Schrijf alsjeblieft een korte feedback voordat je verstuurt.",
+        feedbackThanks: "Dank je wel voor je feedback! 🙏",
+        ratingThanks: "Bedankt voor je beoordeling: "
+      },
+      en: {
+        brandSub: "Authentic flavours • Safe allergen info",
+        heroBadge: "Allergen information in collaboration with Allergenenmeester.nl",
+        heroTitle: "Welcome to Kathmandu Kitchen",
+        heroIntro:
+          "Discover our dishes, check allergens per dish and see exactly which ingredients we use. Transparent, safe and prepared with love.",
+        heroQR:
+          "Scan the QR code in the restaurant to open this page directly and search for your dish.",
+        btnViewMenu: "View full menu",
+        btnFilterAllergens: "Filter by allergens",
+        howWorksTitle: "How does this page work?",
+        howWorksList: [
+          "Search your dish using the search bar.",
+          "View allergens and ingredients per dish.",
+          "Use filters to find safe options.",
+          "Leave a short feedback about your experience."
+        ],
+        crossContaminationNote:
+          "Note: despite careful preparation, cross‑contamination with other allergens cannot be fully excluded.",
+        experienceTitle: "Your experience",
+        experienceSub:
+          "Choose an emoji that matches your experience and leave a short comment.",
+        emojiLoved: "Loved it",
+        emojiOkay: "It was okay",
+        emojiNotForMe: "Not for me",
+        btnSendFeedback: "Send feedback",
+        menuTitle: "Menu",
+        menuSub:
+          "Use the search bar and categories to quickly find your dish. Click “Ingredients” for a detailed list.",
+        allergenTitle: "Filter by allergens",
+        allergenSub:
+          "Select one or more allergens to hide dishes that contain them. Useful for guests with specific allergies.",
+        allergenNote:
+          "Dishes that contain any of the selected allergens will be hidden in the menu overview. Go to the Menu tab to see the result.",
+        contactTitle: "Contact & location",
+        contactSub:
+          "Contact us for reservations, allergen questions or special dietary requests.",
+        contactAddressTitle: "Address & opening hours",
+        labelName: "Name:",
+        labelLocation: "Location:",
+        labelOpening: "Opening hours:",
+        openingLines:
+          "Mon–Thu: 17:00 – 22:00<br>Fri–Sat: 17:00 – 23:00<br>Sun: 16:00 – 22:00",
+        contactContactTitle: "Contact",
+        labelPhone: "Phone:",
+        labelEmail: "Email:",
+        labelSocial: "Social media:",
+        socialLine: "Instagram / Facebook – Kathmandu Kitchen",
+        contactAllergenNote:
+          "For allergen questions you can always contact us in advance. We are happy to think along.",
+        footerText:
+          "<strong>Note:</strong> In our restaurant there is a QR code on the allergen card. Scan that code to open this page directly on your phone.",
+        modalIngredientsTitle: "Ingredients:",
+        modalAllergensTitle: "Allergens:",
+        modalNoAllergens: "no known allergens.",
+        modalCrossNote:
+          "Note: despite careful preparation, cross‑contamination with other allergens cannot be fully excluded.",
+        feedbackEmpty: "Please write a short feedback before sending.",
+        feedbackThanks: "Thank you for your feedback! 🙏",
+        ratingThanks: "Thank you for your rating: "
+      }
+    };
+
+    const allergenNames = {
+      nl: {
+        Gluten: "Gluten",
+        Egg: "Ei",
+        Fish: "Vis",
+        Peanut: "Pinda",
+        Nuts: "Noten",
+        Soy: "Soja",
+        Milk: "Melk",
+        Celery: "Selderij",
+        Mustard: "Mosterd",
+        Sesame: "Sesam",
+        Sulphite: "Sulfiet",
+        Lupin: "Lupine",
+        Shellfish: "Schaaldieren",
+        Molluscs: "Weekdieren"
+      },
+      en: {
+        Gluten: "Gluten",
+        Egg: "Egg",
+        Fish: "Fish",
+        Peanut: "Peanut",
+        Nuts: "Tree Nuts",
+        Soy: "Soy",
+        Milk: "Milk",
+        Celery: "Celery",
+        Mustard: "Mustard",
+        Sesame: "Sesame",
+        Sulphite: "Sulphites",
+        Lupin: "Lupin",
+        Shellfish: "Shellfish",
+        Molluscs: "Molluscs"
+      }
+    };
+
+    // Sample dishes with allergen keys (you can expand later)
+    const dishes = [
+      {
+        name: "Butter Chicken",
+        category: "Chicken",
+        desc_nl: "Romige Indiase kip in een milde tomatensaus.",
+        desc_en: "Creamy Indian chicken in a mild tomato sauce.",
+        tags: ["Spicy mild"],
+        allergens: ["Milk", "Nuts"],
+        ingredients_nl: [
+          "Kipfilet",
+          "Tomaten",
+          "Room & boter (melk)",
+          "Kruidenmix (kan sporen van noten bevatten)",
+          "Knoflook, gember, ui"
+        ],
+        ingredients_en: [
+          "Chicken breast",
+          "Tomatoes",
+          "Cream & butter (milk)",
+          "Spice mix (may contain traces of nuts)",
+          "Garlic, ginger, onion"
+        ]
+      },
+      {
+        name: "Tikka Masala Kip",
+        category: "Chicken",
+        desc_nl: "Gegrilde kipstukjes in kruidige masalasaus.",
+        desc_en: "Grilled chicken pieces in a spiced masala sauce.",
+        tags: ["Spicy medium"],
+        allergens: ["Milk", "Gluten"],
+        ingredients_nl: [
+          "Gemarineerde kip (yoghurt, kruiden)",
+          "Tomaten & ui",
+          "Masala kruidenmix",
+          "Room (melk)",
+          "Optioneel: naanbrood (gluten)"
+        ],
+        ingredients_en: [
+          "Marinated chicken (yoghurt, spices)",
+          "Tomatoes & onion",
+          "Masala spice mix",
+          "Cream (milk)",
+          "Optional: naan bread (gluten)"
+        ]
+      },
+      {
+        name: "Vegan Momo",
+        category: "Vegan",
+        desc_nl: "Nepalese gestoomde dumplings met groenten.",
+        desc_en: "Nepalese steamed dumplings with vegetables.",
+        tags: ["Vegan"],
+        allergens: ["Gluten"],
+        ingredients_nl: [
+          "Tarwebloem (gluten)",
+          "Gemengde groenten",
+          "Kruiden & specerijen"
+        ],
+        ingredients_en: [
+          "Wheat flour (gluten)",
+          "Mixed vegetables",
+          "Herbs & spices"
+        ]
+      },
+      {
+        name: "Tandoori Veg",
+        category: "Vegetarian",
+        desc_nl: "Gegrilde gemengde groenten uit de tandoor.",
+        desc_en: "Grilled mixed vegetables from the tandoor.",
+        tags: ["Vegetarian"],
+        allergens: ["Milk"],
+        ingredients_nl: [
+          "Seizoensgroenten",
+          "Yoghurt (melk)",
+          "Tandoori kruidenmix",
+          "Citroen, knoflook, gember"
+        ],
+        ingredients_en: [
+          "Seasonal vegetables",
+          "Yoghurt (milk)",
+          "Tandoori spice mix",
+          "Lemon, garlic, ginger"
+        ]
+      },
+      {
+        name: "Tropical Delight",
+        category: "Dessert",
+        desc_nl: "Frisse dessertbowl met mango, kokos en yoghurt.",
+        desc_en: "Fresh dessert bowl with mango, coconut and yoghurt.",
+        tags: [],
+        allergens: ["Milk", "Nuts"],
+        ingredients_nl: [
+          "Mango",
+          "Kokos (kan als noot worden gezien)",
+          "Yoghurt (melk)",
+          "Honing of suiker",
+          "Munt, limoen"
+        ],
+        ingredients_en: [
+          "Mango",
+          "Coconut (may be considered a nut)",
+          "Yoghurt (milk)",
+          "Honey or sugar",
+          "Mint, lime"
+        ]
+      }
+    ];
+
+    let currentCategory = "all";
+    let allergenFilters = [];
+    let currentLanguage = "nl";
+
+    function showSection(section) {
+      ["home", "menu", "allergens", "contact"].forEach(id => {
+        document.getElementById("section-" + id).style.display =
+          id === section ? "block" : "none";
+      });
+      document.querySelectorAll(".nav-link").forEach(btn => {
+        const sec = btn.getAttribute("data-section");
+        btn.classList.toggle("active", sec === section);
+      });
+      if (section === "menu") renderMenu();
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      const query = document.getElementById("menuSearch").value.toLowerCase().trim();
+      grid.innerHTML = "";
+
+      dishes.forEach(dish => {
+        const matchesCategory = currentCategory === "all" || dish.category === currentCategory;
+        const text = currentLanguage === "nl" ? dish.desc_nl : dish.desc_en;
+        const name = dish.name.toLowerCase();
+        const matchesSearch =
+          !query ||
+          name.includes(query) ||
+          text.toLowerCase().includes(query);
+
+        const hasFilteredAllergen =
+          allergenFilters.length &&
+          dish.allergens.some(a => allergenFilters.includes(a));
+
+        if (!matchesCategory || !matchesSearch || hasFilteredAllergen) return;
+
+        const card = document.createElement("article");
+        card.className = "menu-card";
+
+        const cat = document.createElement("div");
+        cat.className = "menu-category";
+        cat.textContent = dish.category;
+        card.appendChild(cat);
+
+        const nameDiv = document.createElement("div");
+        nameDiv.className = "menu-name";
+        nameDiv.textContent = dish.name;
+        card.appendChild(nameDiv);
+
+        const descDiv = document.createElement("div");
+        descDiv.className = "menu-desc";
+        descDiv.textContent = text;
+        card.appendChild(descDiv);
+
+        const tagsDiv = document.createElement("div");
+        tagsDiv.className = "menu-tags";
+        dish.tags.forEach(t => {
+          const span = document.createElement("span");
+          span.className = "tag";
+          if (t.toLowerCase().includes("vegan")) span.classList.add("badge-vegan");
+          if (t.toLowerCase().includes("vegetarian")) span.classList.add("badge-veg");
+          if (t.toLowerCase().includes("spicy")) span.classList.add("badge-spicy");
+          span.textContent = t;
+          tagsDiv.appendChild(span);
+        });
+        card.appendChild(tagsDiv);
+
+        const footer = document.createElement("div");
+        footer.className = "menu-footer";
+
+        const allergensDiv = document.createElement("div");
+        allergensDiv.className = "allergen-icons";
+        if (!dish.allergens.length) {
+          const pill = document.createElement("span");
+          pill.className = "allergen-pill";
+          pill.textContent =
+            currentLanguage === "nl"
+              ? "Geen bekende allergenen"
+              : "No known allergens";
+          allergensDiv.appendChild(pill);
+        } else {
+          dish.allergens.forEach(a => {
+            const pill = document.createElement("span");
+            pill.className = "allergen-pill";
+            pill.textContent = allergenNames[currentLanguage][a];
+            allergensDiv.appendChild(pill);
+          });
+        }
+
+        const btn = document.createElement("button");
+        btn.className = "btn-outline";
+        btn.textContent = currentLanguage === "nl" ? "Ingrediënten" : "Ingredients";
+        btn.onclick = () => openModal(dish);
+
+        footer.appendChild(allergensDiv);
+        footer.appendChild(btn);
+        card.appendChild(footer);
+
+        grid.appendChild(card);
+      });
+
+      if (!grid.innerHTML) {
+        grid.innerHTML =
+          "<p style='font-size:0.9rem;color:#777;'>" +
+          (currentLanguage === "nl"
+            ? "Geen gerechten gevonden met deze filters. Pas de zoekterm of allergenenfilter aan."
+            : "No dishes found with these filters. Adjust the search term or allergen filter.") +
+          "</p>";
+      }
+    }
+
+    function setCategoryFilter(cat) {
+      currentCategory = cat;
+      document.querySelectorAll("[data-category]").forEach(chip => {
+        chip.classList.toggle("active", chip.getAttribute("data-category") === cat);
+      });
+      renderMenu();
+    }
+
+    function toggleAllergenFilter(allergen) {
+      const idx = allergenFilters.indexOf(allergen);
+      if (idx >= 0) allergenFilters.splice(idx, 1);
+      else allergenFilters.push(allergen);
+
+      document.querySelectorAll("[data-allergen]").forEach(chip => {
+        chip.classList.toggle(
+          "active",
+          allergenFilters.includes(chip.getAttribute("data-allergen"))
+        );
+      });
+      renderMenu();
+    }
+
+    document.getElementById("menuSearch").addEventListener("input", renderMenu);
+
+    function openModal(dish) {
+      document.getElementById("modalTitle").textContent = dish.name;
+      const body = document.getElementById("modalBody");
+      const text = uiText[currentLanguage];
+
+      const ingredients =
+        currentLanguage === "nl" ? dish.ingredients_nl : dish.ingredients_en;
+
+      body.innerHTML =
+        "<p><strong>" + text.modalIngredientsTitle + "</strong></p><ul>" +
+        ingredients.map(i => "<li>" + i + "</li>").join("") +
+        "</ul>";
+
+      if (dish.allergens && dish.allergens.length) {
+        body.innerHTML +=
+          "<p style='margin-top:0.5rem;'><strong>" +
+          text.modalAllergensTitle +
+          "</strong> " +
+          dish.allergens.map(a => allergenNames[currentLanguage][a]).join(", ") +
+          "</p>";
+      } else {
+        body.innerHTML +=
+          "<p style='margin-top:0.5rem;'><strong>" +
+          text.modalAllergensTitle +
+          "</strong> " +
+          text.modalNoAllergens +
+          "</p>";
+      }
+
+      body.innerHTML +=
+        "<p style='margin-top:0.75rem;font-size:0.8rem;color:#777;'>" +
+        text.modalCrossNote +
+        "</p>";
+
+      document.getElementById("modalBackdrop").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").style.display = "none";
+    }
+
+    function rateDish(rating) {
+      const text = uiText[currentLanguage];
+      alert(text.ratingThanks + rating + " 💛");
+    }
+
+    function submitFeedback() {
+      const text = uiText[currentLanguage];
+      const value = document.getElementById("feedbackText").value.trim();
+      if (!value) {
+        alert(text.feedbackEmpty);
+        return;
+      }
+      alert(text.feedbackThanks);
+      document.getElementById("feedbackText").value = "";
+    }
+
+    function setLanguage(lang) {
+      currentLanguage = lang;
+      document.getElementById("lang-nl").classList.toggle("active", lang === "nl");
+      document.getElementById("lang-en").classList.toggle("active", lang === "en");
+
+      const t = uiText[lang];
+
+      document.getElementById("brandSub").textContent = t.brandSub;
+      document.getElementById("heroBadge").children[1].textContent = t.heroBadge;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroIntro").textContent = t.heroIntro;
+      document.getElementById("heroQR").textContent = t.heroQR;
+      document.getElementById("btnViewMenu").textContent = t.btnViewMenu;
+      document.getElementById("btnFilterAllergens").textContent = t.btnFilterAllergens;
+
+      document.getElementById("howWorksTitle").textContent = t.howWorksTitle;
+      const listEl = document.getElementById("howWorksList");
+      listEl.innerHTML = t.howWorksList.map(item => "<li>" + item + "</li>").join("");
+
+      document.getElementById("crossContaminationNote").innerHTML = t.crossContaminationNote;
+
+      document.getElementById("experienceTitle").textContent = t.experienceTitle;
+      document.getElementById("experienceSub").textContent = t.experienceSub;
+      document.getElementById("emojiLoved").textContent = t.emojiLoved;
+      document.getElementById("emojiOkay").textContent = t.emojiOkay;
+      document.getElementById("emojiNotForMe").textContent = t.emojiNotForMe;
+      document.getElementById("btnSendFeedback").textContent = t.btnSendFeedback;
+
+      document.getElementById("menuTitle").textContent = t.menuTitle;
+      document.getElementById("menuSub").textContent = t.menuSub;
+
+      document.getElementById("allergenTitle").textContent = t.allergenTitle;
+      document.getElementById("allergenSub").textContent = t.allergenSub;
+      document.getElementById("allergenNote").innerHTML = t.allergenNote;
+
+      document.getElementById("contactTitle").textContent = t.contactTitle;
+      document.getElementById("contactSub").textContent = t.contactSub;
+      document.getElementById("contactAddressTitle").textContent = t.contactAddressTitle;
+      document.getElementById("labelName").textContent = t.labelName;
+      document.getElementById("labelLocation").textContent = t.labelLocation;
+      document.getElementById("labelOpening").textContent = t.labelOpening;
+      document.getElementById("openingLines").innerHTML = t.openingLines;
+      document.getElementById("contactContactTitle").textContent = t.contactContactTitle;
+      document.getElementById("labelPhone").textContent = t.labelPhone;
+      document.getElementById("labelEmail").textContent = t.labelEmail;
+      document.getElementById("labelSocial").textContent = t.labelSocial;
+      document.getElementById("socialLine").textContent = t.socialLine;
+      document.getElementById("contactAllergenNote").textContent = t.contactAllergenNote;
+
+      document.getElementById("footerText").innerHTML = t.footerText;
+
+      // Update allergen chip labels
+      document.querySelectorAll("[data-allergen]").forEach(chip => {
+        const key = chip.getAttribute("data-allergen");
+        chip.textContent = allergenNames[lang][key];
+      });
+
+      renderMenu();
+    }
+
+    // Initial setup
+    setLanguage("nl");
+    renderMenu();
+  </script>
+</body>
+</html>
