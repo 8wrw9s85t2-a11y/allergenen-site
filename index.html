@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kathmandu Kitchen – Allergenen & Ingrediënten</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff7e6;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background: #b3262e;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+    header p {
+      margin: 5px 0 0;
+      font-size: 14px;
+    }
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #b3262e;
+    }
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .search-bar input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    .search-bar button {
+      padding: 10px 20px;
+      border-radius: 20px;
+      border: none;
+      background: #b3262e;
+      color: white;
+      cursor: pointer;
+    }
+    .dish-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+    .dish-card {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .dish-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: #b3262e;
+    }
+    .dish-desc {
+      font-size: 14px;
+      margin: 5px 0 10px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      background: #ffe0b3;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+    .view-btn {
+      background: #f28c28;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 20px;
+      color: white;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .engagement {
+      margin-top: 30px;
+      background: #ffe9d3;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    .emoji-row {
+      display: flex;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .emoji-btn {
+      flex: 1;
+      background: white;
+      border: 1px solid #d3a57a;
+      padding: 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #fdf1df;
+      font-size: 12px;
+      color: #555;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Kathmandu Kitchen</h1>
+    <p>Allergenen & ingrediënten – veilig, transparant en met liefde bereid.</p>
+  </header>
+
+  <main>
+    <div class="section-title">Zoek een gerecht</div>
+    <div class="search-bar">
+      <input id="searchInput" type="text" placeholder="Bijv. Butter Chicken, Tikka Masala..." />
+      <button onclick="filterDishes()">Zoek</button>
+    </div>
+
+    <div class="section-title">Gerechten & allergenen</div>
+    <div class="dish-grid" id="dishGrid">
+
+      <div class="dish-card" data-name="Butter Chicken">
+        <div class="dish-name">Butter Chicken</div>
+        <div class="dish-desc">Romige Indiase kip in een milde tomatensaus.</div>
+        <div class="tags">
+          <span class="tag">Melk</span>
+          <span class="tag">Noten (sporen)</span>
+        </div>
+        <button class="view-btn" onclick="openModal('Butter Chicken', [
+          'Kipfilet',
+          'Tomaten',
+          'Room & boter (melk)',
+          'Kruidenmix (kan sporen van noten bevatten)',
+          'Knoflook, gember, ui'
+        ])">Bekijk volledige ingrediënten</button>
+      </div>
+
+      <div class="dish-card" data-name="Tikka Masala Kip">
+        <div class="dish-name">Tikka Masala Kip</div>
+        <div class="dish-desc">Gegrilde kipstukjes in kruidige masalasaus.</div>
+        <div class="tags">
+          <span class="tag">Melk</span>
+          <span class="tag">Gluten (naan)</span>
+        </div>
+        <button class="view-btn" onclick="openModal('Tikka Masala Kip', [
+          'Gemarineerde kip (yoghurt)',
+          'Tomaten & ui',
+          'Masala kruidenmix',
+          'Room (melk)',
+          'Optioneel: naanbrood (gluten)'
+        ])">Bekijk volledige ingrediënten</button>
+      </div>
+
+      <div class="dish-card" data-name="Chana Masala">
+        <div class="dish-name">Chana Masala (Vegan)</div>
+        <div class="dish-desc">Kikkererwten in een pittige tomaten-kerrysaus.</div>
+        <div class="tags">
+          <span class="tag">Vegan</span>
+          <span class="tag">Glutenvrij</span>
+        </div>
+        <button class="view-btn" onclick="openModal('Chana Masala', [
+          'Kikkererwten',
+          'Tomaten, ui, knoflook, gember',
+          'Kerrymix & masala kruiden',
+          'Plantaardige olie'
+        ])">Bekijk volledige ingrediënten</button>
+      </div>
+
+      <div class="dish-card" data-name="Vegan Momo">
+        <div class="dish-name">Vegan Momo</div>
+        <div class="dish-desc">Nepalese gestoomde dumplings met groenten.</div>
+        <div class="tags">
+          <span class="tag">Gluten</span>
+          <span class="tag">Vegan</span>
+        </div>
+        <button class="view-btn" onclick="openModal('Vegan Momo', [
+          'Tarwebloem (gluten)',
+          'Groentenmix',
+          'Kruiden & specerijen'
+        ])">Bekijk volledige ingrediënten</button>
+      </div>
+
+    </div>
+
+    <div class="engagement">
+      <div class="section-title">Jouw ervaring</div>
+      <div class="emoji-row">
+        <button class="emoji-btn" onclick="rateDish('Loved it')">😍 Loved it</button>
+        <button class="emoji-btn" onclick="rateDish('Okay')">🙂 It was okay</button>
+        <button class="emoji-btn" onclick="rateDish('Not for me')">😐 Not for me</button>
+      </div>
+      <textarea id="feedbackText" placeholder="Schrijf hier jouw feedback..." style="width:100%;height:70px;border-radius:10px;border:1px solid #d3a57a;padding:10px;"></textarea>
+      <button class="view-btn" onclick="submitFeedback()">Feedback versturen</button>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle"></h2>
+        <button class="close-modal" onclick="closeModal()">&times;</button>
+      </div>
+      <div id="modalList"></div>
+    </div>
+  </div>
+
+  <footer>
+    Scan de QR‑code in ons restaurant om deze pagina direct te openen.
+  </footer>
+
+  <script>
+    function filterDishes() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      document.querySelectorAll('.dish-card').forEach(card => {
+        const name = card.getAttribute('data-name').toLowerCase();
+        card.style.display = name.includes(query) ? 'block' : 'none';
+      });
+    }
+
+    function openModal(title, ingredients) {
+      document.getElementById('modalTitle').textContent = title;
+      const list = document.getElementById('modalList');
+      list.innerHTML = '<ul>' + ingredients.map(i => `<li>${i}</li>`).join('') + '</ul>';
+      document.getElementById('modalBackdrop').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').style.display = 'none';
+    }
+
+    function rateDish(rating) {
+      alert('Bedankt voor je beoordeling: ' + rating);
+    }
+
+    function submitFeedback() {
+      const text = document.getElementById('feedbackText').value.trim();
+      if (!text) return alert('Schrijf eerst een korte feedback.');
+      alert('Dank je wel voor je feedback!');
+      document.getElementById('feedbackText').value = '';
+    }
+  </script>
+</body>
+</html>
